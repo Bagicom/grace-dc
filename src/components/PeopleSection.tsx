@@ -509,7 +509,7 @@ export default function PeopleSection({
       supabase
         .from("people")
         .select(
-          "id, home_church_id, full_name, gender, date_of_birth, dc_status, church_title, category, first_visit_date, is_active, deleted_at"
+          "id, home_church_id, full_name, gender, date_of_birth, dc_status, church_title, category, first_visit_date, is_active, deleted_at, avatar_url, ministry, family_members"
         )
         .eq("home_church_id", homeChurchId)
         .order("full_name", { ascending: true }),
