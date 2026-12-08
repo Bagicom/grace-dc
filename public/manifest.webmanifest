@@ -1,0 +1,10 @@
+{
+  "name": "Грейс — Система управления ДЦ",
+  "short_name": "Грейс",
+  "description": "Платформа учёта домашних церквей, встреч и духовного роста",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#dc2626",
+  "orientation": "portrait-primary"
+}
