@@ -446,8 +446,8 @@ export default function HomePage() {
 
   // Основной кабинет в едином красно-белом стиле
   return (
-    <main className="min-h-screen bg-neutral-50 text-neutral-900 p-6">
-      <div className="max-w-4xl mx-auto space-y-6">
+    <main className="min-h-screen w-full bg-neutral-50 text-neutral-900 px-3 py-4 sm:px-6 sm:py-6">
+      <div className="w-full max-w-none space-y-6">
         <header className="bg-white border border-red-100 rounded-2xl p-6 shadow-sm flex items-center gap-4">
           <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center overflow-hidden shrink-0">
             {!logoError ? (
