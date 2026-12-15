@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import TabBar, { TABS } from "@/components/v2/TabBar";
-import ThemeSwitcher, { type AppTheme, useAppTheme } from "@/components/v2/ThemeSwitcher";
+import ThemeSwitcher, { type AppTheme } from "@/components/v2/ThemeSwitcher";
 import { createClient } from "@/lib/supabase/client";
 import PastorDashboardSection from "@/components/PastorDashboardSection";
 import PastorAnalyticsCharts from "@/components/PastorAnalyticsCharts";
@@ -109,7 +109,8 @@ export default function GraceAppV2(props: Props) {
       }
     }
     loadV2Stats();
-      const { theme: appTheme, selectTheme: setAppTheme } = useAppTheme();
+        const currentTheme: AppTheme = props.appTheme ?? "auto";
+  const handleThemeChange = props.onChangeTheme ?? (() => {});
 
   return () => {
       cancelled = true;
