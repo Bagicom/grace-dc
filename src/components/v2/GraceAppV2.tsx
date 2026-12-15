@@ -114,10 +114,10 @@ export default function GraceAppV2(props: Props) {
   const maxGrowth = Math.max(1, ...growthCounts.map((g) => g.count));
 
   const navItems: { key: V2Tab; label: string; icon: string }[] = [
-    { key: "overview", label: "Обзор", icon: "📊" },
-    { key: "groups", label: "ДЦ и Отчёты", icon: "🏠" },
-    { key: "people", label: "Люди", icon: "👥" },
-    { key: "ministry", label: "Служение", icon: "🙌" },
+    { key: "overview", label: "Обзор", icon: "" },
+    { key: "groups", label: "ДЦ и Отчёты", icon: "" },
+    { key: "people", label: "Люди", icon: "" },
+    { key: "ministry", label: "Служение", icon: "" },
   ];
 
   return (
@@ -430,26 +430,12 @@ export default function GraceAppV2(props: Props) {
       </div>
 
       {/* Нижняя панель навигации в стиле референса для мобильных экранов */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-red-100 px-2 py-1.5 grid grid-cols-4 gap-1 shadow-lg">
-        {navItems.map((item) => {
-          const active = v2Tab === item.key;
-          return (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => setV2Tab(item.key)}
-              className={`flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition cursor-pointer ${
-                active
-                  ? "bg-red-50 text-red-600"
-                  : "text-neutral-500 hover:text-neutral-800"
-              }`}
-            >
-              <span className="text-base leading-none mb-0.5">{item.icon}</span>
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
-      </nav>
+      <TabBar
+        value={v2Tab}
+        onChange={(id) => setV2Tab(id as V2Tab)}
+        tabs={TABS}
+        className="md:hidden"
+      />
     </main>
   );
 }
