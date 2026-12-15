@@ -6,7 +6,7 @@ export type AppTheme = "light" | "dark" | "auto";
 
 const STORAGE_KEY = "grace_theme";
 
-function syncDocumentTheme(mode: AppTheme) {
+function applyDocumentTheme(mode: AppTheme) {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   try {
     const root = document.documentElement;
@@ -33,21 +33,19 @@ export function useAppTheme() {
       }
     } catch {}
     setTheme(initial);
-    syncDocumentTheme(initial);
+    applyDocumentTheme(initial);
   }, []);
 
   useEffect(() => {
-    syncDocumentTheme(theme);
-    if (theme !== "auto" || typeof window === "undefined" || typeof window.matchMedia !== "function") {
-      return;
+    applyDocumentTheme(theme);
+    if (theme !== "auto" || typeof window.matchMedia !== "function") {
+      return undefined;
     }
-
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => syncDocumentTheme("auto");
-
+    const handleChange = () => applyDocumentTheme("auto");
     if (typeof mq.addEventListener === "function") {
-      mq.addEventListener("change", onChange);
-      return () => mq.removeEventListener("change", onChange);
+      mq.addEventListener("change", handleChange);
+      return () => mq.removeEventListener("change", handleChange);
     }
     return undefined;
   }, [theme]);
@@ -57,7 +55,7 @@ export function useAppTheme() {
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {}
-    syncDocumentTheme(next);
+    applyDocumentTheme(next);
   }, []);
 
   return { theme, selectTheme };
@@ -79,7 +77,7 @@ export default function ThemeSwitcher({ theme, onChange }: ThemeSwitcherProps) {
     <div
       role="group"
       aria-label="Тема приложения"
-      className="inline-flex items-center rounded-xl border border-red-200 dark:border-neutral-700 bg-red-50/70 dark:bg-neutral-800 p-0.5 text-xs font-semibold"
+      className="inline-flex items-center rounded-xl border border-red-200 dark:border-neutral-700 bg-red-50/80 dark:bg-neutral-800 p-0.5 text-xs font-semibold shrink-0"
     >
       {OPTIONS.map((opt) => {
         const active = theme === opt.id;
