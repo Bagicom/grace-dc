@@ -3,22 +3,28 @@
 
 :root,
 :root[data-theme="light"] {
-  --background: #f5f4f6;
+  --background: #f5f3f5;
   --foreground: #18181b;
-  --bg-gradient: radial-gradient(circle at 80% 10%, rgba(143, 29, 33, 0.08), transparent 45%),
-    linear-gradient(180deg, #f8f7f9 0%, #efedf1 100%);
+  --bg-gradient:
+    radial-gradient(circle at 50% 35%, rgba(185, 28, 28, 0.14) 0%, rgba(143, 29, 33, 0.06) 45%, transparent 78%),
+    linear-gradient(180deg, #faf8fa 0%, #efecf0 100%);
+  --glass-surface: rgba(255, 255, 255, 0.58);
+  --glass-surface-soft: rgba(255, 255, 255, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 10px 30px rgba(24, 24, 27, 0.06);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --background: #09090b;
-  --foreground: #f5f5f7;
+  --background: #1d1a1f;
+  --foreground: #f7f7f9;
   --bg-gradient:
-    radial-gradient(ellipse at 0% 0%, rgba(143, 29, 33, 0.36), transparent 52%),
-    radial-gradient(ellipse at 100% 0%, rgba(110, 21, 24, 0.28), transparent 50%),
-    radial-gradient(ellipse at 0% 100%, rgba(110, 21, 24, 0.28), transparent 50%),
-    radial-gradient(ellipse at 100% 100%, rgba(143, 29, 33, 0.38), transparent 54%),
-    linear-gradient(180deg, #070709 0%, #0d0d10 50%, #070709 100%);
+    radial-gradient(circle at 50% 34%, rgba(168, 34, 40, 0.46) 0%, rgba(128, 24, 29, 0.28) 42%, rgba(42, 34, 40, 0.18) 72%, transparent 100%),
+    linear-gradient(180deg, #272229 0%, #1c1920 52%, #221b20 100%);
+  --glass-surface: rgba(255, 255, 255, 0.085);
+  --glass-surface-soft: rgba(255, 255, 255, 0.055);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 32px rgba(0, 0, 0, 0.28);
   color-scheme: dark;
 }
 
@@ -28,15 +34,17 @@ body {
   color: var(--foreground);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   min-height: 100vh;
-  transition: background-color 0.22s ease, color 0.22s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 input,
 textarea,
 select {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.72);
   color: #18181b;
-  border-color: #d4d4d8;
+  border-color: rgba(24, 24, 27, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 input::placeholder,
@@ -47,27 +55,43 @@ textarea::placeholder {
 :root[data-theme="dark"] input,
 :root[data-theme="dark"] textarea,
 :root[data-theme="dark"] select {
-  background-color: #141418;
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 :root[data-theme="dark"] input::placeholder,
 :root[data-theme="dark"] textarea::placeholder {
-  color: #a1a1aa;
+  color: rgba(245, 245, 247, 0.62) !important;
 }
 
-/* В тёмной теме переводим белые блоки и тёмные тексты/цифры в дочерних компонентах */
+/* Эффект прозрачного матового стекла (Liquid Glass) для карточек и блоков */
+.glass-card,
 :root[data-theme="dark"] .bg-white,
-:root[data-theme="dark"] [class*="bg-white/"] {
-  background-color: #0e0e12 !important;
-}
-
+:root[data-theme="dark"] [class*="bg-white/"],
+:root[data-theme="dark"] [class*="bg-[#111115]"],
+:root[data-theme="dark"] [class*="bg-[#0e0e12]"],
+:root[data-theme="dark"] [class*="bg-[#121216]"],
 :root[data-theme="dark"] [class*="bg-neutral-50"],
 :root[data-theme="dark"] [class*="bg-slate-50"],
 :root[data-theme="dark"] [class*="bg-gray-50"],
 :root[data-theme="dark"] [class*="bg-stone-50"] {
-  background-color: #121216 !important;
+  background-color: var(--glass-surface) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  border-color: var(--glass-border) !important;
+  box-shadow: var(--glass-highlight) !important;
+}
+
+:root[data-theme="light"] .bg-white,
+:root[data-theme="light"] [class*="bg-white/"] {
+  background-color: var(--glass-surface) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  border-color: var(--glass-border) !important;
+  box-shadow: var(--glass-highlight) !important;
 }
 
 :root[data-theme="dark"] .text-black,
@@ -77,5 +101,12 @@ textarea::placeholder {
 :root[data-theme="dark"] [class*="text-slate-800"],
 :root[data-theme="dark"] [class*="text-gray-900"],
 :root[data-theme="dark"] [class*="text-gray-800"] {
-  color: #f5f5f7 !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="dark"] [class*="text-neutral-600"],
+:root[data-theme="dark"] [class*="text-neutral-500"],
+:root[data-theme="dark"] [class*="text-slate-600"],
+:root[data-theme="dark"] [class*="text-slate-500"] {
+  color: rgba(245, 245, 247, 0.72) !important;
 }

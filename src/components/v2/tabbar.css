@@ -2,29 +2,29 @@
 :root[data-theme="light"] {
   --tb-red: #dc2626;
   --tb-red2: #b91c1c;
-  --tb-bg: rgba(255, 255, 255, 0.92);
-  --tb-ink: #52525b;
-  --tb-border: rgba(220, 38, 38, 0.16);
-  --tb-shadow: 0 12px 32px rgba(185, 28, 28, 0.16);
+  --tb-bg: rgba(255, 255, 255, 0.65);
+  --tb-ink: #3f3f46;
+  --tb-border: rgba(255, 255, 255, 0.8);
+  --tb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 32px rgba(185, 28, 28, 0.14);
 }
 
 :root[data-theme="dark"] {
-  --tb-red: #8f1d21;
-  --tb-red2: #6e1518;
-  --tb-bg: rgba(34, 34, 39, 0.84);
-  --tb-ink: #a6a6b0;
-  --tb-border: rgba(255, 255, 255, 0.12);
-  --tb-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --tb-red: rgba(158, 30, 36, 0.88);
+  --tb-red2: rgba(118, 20, 25, 0.92);
+  --tb-bg: rgba(255, 255, 255, 0.1);
+  --tb-ink: rgba(245, 245, 247, 0.75);
+  --tb-border: rgba(255, 255, 255, 0.22);
+  --tb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 14px 36px rgba(0, 0, 0, 0.34);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --tb-red: #8f1d21;
-    --tb-red2: #6e1518;
-    --tb-bg: rgba(34, 34, 39, 0.84);
-    --tb-ink: #a6a6b0;
-    --tb-border: rgba(255, 255, 255, 0.12);
-    --tb-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    --tb-red: rgba(158, 30, 36, 0.88);
+    --tb-red2: rgba(118, 20, 25, 0.92);
+    --tb-bg: rgba(255, 255, 255, 0.1);
+    --tb-ink: rgba(245, 245, 247, 0.75);
+    --tb-border: rgba(255, 255, 255, 0.22);
+    --tb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 14px 36px rgba(0, 0, 0, 0.34);
   }
 }
 
@@ -44,8 +44,8 @@
   border-radius: 999px;
   border: 1px solid var(--tb-border);
   background: var(--tb-bg);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
   box-shadow: var(--tb-shadow);
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
@@ -59,6 +59,7 @@
   width: calc((100% - 12px) / var(--n));
   border-radius: 999px;
   background: linear-gradient(165deg, var(--tb-red), var(--tb-red2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   transform: translateX(calc(var(--i) * 100%));
   transition: transform 0.38s cubic-bezier(0.32, 1.24, 0.48, 1);
 }

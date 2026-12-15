@@ -77,7 +77,7 @@ export default function ThemeSwitcher({ theme, onChange }: ThemeSwitcherProps) {
     <div
       role="group"
       aria-label="Тема приложения"
-      className="inline-flex items-center rounded-xl border border-black/10 dark:border-white/15 bg-white/80 dark:bg-[#2a2a30] p-0.5 text-xs font-semibold shrink-0"
+      className="inline-flex items-center rounded-xl border border-black/10 dark:border-white/15 bg-white/60 backdrop-blur-md dark:bg-white/10 backdrop-blur-md p-0.5 text-xs font-semibold shrink-0"
     >
       {OPTIONS.map((opt) => {
         const active = theme === opt.id;
