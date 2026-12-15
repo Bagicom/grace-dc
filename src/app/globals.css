@@ -17,7 +17,7 @@
 
 :root[data-theme="dark"] {
   --background: #1d1a1f;
-  --foreground: #f7f7f9;
+  --foreground: #ffffff;
   --bg-gradient:
     radial-gradient(circle at 50% 34%, rgba(168, 34, 40, 0.46) 0%, rgba(128, 24, 29, 0.28) 42%, rgba(42, 34, 40, 0.18) 72%, transparent 100%),
     linear-gradient(180deg, #272229 0%, #1c1920 52%, #221b20 100%);
@@ -64,7 +64,7 @@ textarea::placeholder {
 
 :root[data-theme="dark"] input::placeholder,
 :root[data-theme="dark"] textarea::placeholder {
-  color: rgba(245, 245, 247, 0.62) !important;
+  color: rgba(255, 255, 255, 0.68) !important;
 }
 
 /* Эффект прозрачного матового стекла (Liquid Glass) для карточек и блоков */
@@ -94,19 +94,33 @@ textarea::placeholder {
   box-shadow: var(--glass-highlight) !important;
 }
 
+/* В тёмной теме делаем все буквы, цифры, заголовки таблиц и списков белыми */
+:root[data-theme="dark"] th,
+:root[data-theme="dark"] td,
 :root[data-theme="dark"] .text-black,
 :root[data-theme="dark"] [class*="text-neutral-900"],
 :root[data-theme="dark"] [class*="text-neutral-800"],
+:root[data-theme="dark"] [class*="text-neutral-700"],
+:root[data-theme="dark"] [class*="text-neutral-600"],
+:root[data-theme="dark"] [class*="text-neutral-500"],
+:root[data-theme="dark"] [class*="text-neutral-400"],
 :root[data-theme="dark"] [class*="text-slate-900"],
 :root[data-theme="dark"] [class*="text-slate-800"],
+:root[data-theme="dark"] [class*="text-slate-700"],
+:root[data-theme="dark"] [class*="text-slate-600"],
+:root[data-theme="dark"] [class*="text-slate-500"],
+:root[data-theme="dark"] [class*="text-slate-400"],
 :root[data-theme="dark"] [class*="text-gray-900"],
-:root[data-theme="dark"] [class*="text-gray-800"] {
+:root[data-theme="dark"] [class*="text-gray-800"],
+:root[data-theme="dark"] [class*="text-gray-700"],
+:root[data-theme="dark"] [class*="text-gray-600"],
+:root[data-theme="dark"] [class*="text-gray-500"],
+:root[data-theme="dark"] [class*="text-gray-400"] {
   color: #ffffff !important;
 }
 
-:root[data-theme="dark"] [class*="text-neutral-600"],
-:root[data-theme="dark"] [class*="text-neutral-500"],
-:root[data-theme="dark"] [class*="text-slate-600"],
-:root[data-theme="dark"] [class*="text-slate-500"] {
-  color: rgba(245, 245, 247, 0.72) !important;
+:root[data-theme="dark"] thead,
+:root[data-theme="dark"] tbody,
+:root[data-theme="dark"] tr {
+  background-color: transparent !important;
 }
