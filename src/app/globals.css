@@ -9,7 +9,6 @@
     radial-gradient(circle at 50% 36%, rgba(185, 28, 28, 0.18) 0%, rgba(143, 29, 33, 0.08) 46%, transparent 80%),
     linear-gradient(180deg, #faf8fa 0%, #efecf0 100%);
   --glass-surface: rgba(255, 255, 255, 0.64);
-  --glass-surface-soft: rgba(255, 255, 255, 0.48);
   --glass-border: rgba(255, 255, 255, 0.78);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 32px rgba(24, 24, 27, 0.07);
   color-scheme: light;
@@ -21,10 +20,9 @@
   --bg-gradient:
     radial-gradient(circle at 50% 34%, rgba(176, 36, 42, 0.52) 0%, rgba(132, 24, 30, 0.30) 44%, rgba(44, 35, 42, 0.16) 74%, transparent 100%),
     linear-gradient(180deg, #28222a 0%, #1c1920 52%, #231b21 100%);
-  --glass-surface: rgba(255, 255, 255, 0.11);
-  --glass-surface-soft: rgba(255, 255, 255, 0.07);
-  --glass-border: rgba(255, 255, 255, 0.21);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 14px 36px rgba(0, 0, 0, 0.32);
+  --glass-surface: rgba(24, 22, 27, 0.48);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 32px rgba(0, 0, 0, 0.28);
   color-scheme: dark;
 }
 
@@ -55,33 +53,16 @@ textarea::placeholder {
 :root[data-theme="dark"] input,
 :root[data-theme="dark"] textarea,
 :root[data-theme="dark"] select {
-  background-color: rgba(255, 255, 255, 0.11) !important;
+  background-color: rgba(24, 22, 27, 0.56) !important;
   color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
 :root[data-theme="dark"] input::placeholder,
 :root[data-theme="dark"] textarea::placeholder {
-  color: rgba(255, 255, 255, 0.7) !important;
-}
-
-.glass-card,
-:root[data-theme="dark"] .bg-white,
-:root[data-theme="dark"] [class*="bg-white/"],
-:root[data-theme="dark"] [class*="bg-[#111115]"],
-:root[data-theme="dark"] [class*="bg-[#0e0e12]"],
-:root[data-theme="dark"] [class*="bg-[#121216]"],
-:root[data-theme="dark"] [class*="bg-neutral-50"],
-:root[data-theme="dark"] [class*="bg-slate-50"],
-:root[data-theme="dark"] [class*="bg-gray-50"],
-:root[data-theme="dark"] [class*="bg-stone-50"] {
-  background-color: var(--glass-surface) !important;
-  backdrop-filter: blur(26px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
-  border-color: var(--glass-border) !important;
-  box-shadow: var(--glass-highlight) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
 }
 
 :root[data-theme="light"] .bg-white,
@@ -93,27 +74,84 @@ textarea::placeholder {
   box-shadow: var(--glass-highlight) !important;
 }
 
+/* Во всех вкладках тёмной темы переводим любые белые и светло-серые блоки/чипы в прозрачное стекло */
+:root[data-theme="dark"] .glass-card,
+:root[data-theme="dark"] .bg-white,
+:root[data-theme="dark"] [class*="bg-white/"],
+:root[data-theme="dark"] [class*="bg-[#111115]"],
+:root[data-theme="dark"] [class*="bg-[#0e0e12]"],
+:root[data-theme="dark"] [class*="bg-[#121216]"],
+:root[data-theme="dark"] [class*="bg-neutral-50"],
+:root[data-theme="dark"] [class*="bg-neutral-100"],
+:root[data-theme="dark"] [class*="bg-neutral-200"],
+:root[data-theme="dark"] [class*="bg-slate-50"],
+:root[data-theme="dark"] [class*="bg-slate-100"],
+:root[data-theme="dark"] [class*="bg-slate-200"],
+:root[data-theme="dark"] [class*="bg-gray-50"],
+:root[data-theme="dark"] [class*="bg-gray-100"],
+:root[data-theme="dark"] [class*="bg-gray-200"],
+:root[data-theme="dark"] [class*="bg-zinc-50"],
+:root[data-theme="dark"] [class*="bg-zinc-100"],
+:root[data-theme="dark"] [class*="bg-zinc-200"],
+:root[data-theme="dark"] [class*="bg-stone-50"],
+:root[data-theme="dark"] [class*="bg-stone-100"],
+:root[data-theme="dark"] [class*="bg-stone-200"] {
+  background-color: rgba(24, 22, 27, 0.46) !important;
+  backdrop-filter: blur(24px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Тёмно-бордовый оставляем и применяем ко всем светло-красным/розовым/цветным бейджам просрочки и статусов */
+:root[data-theme="dark"] [class*="bg-red-50"],
+:root[data-theme="dark"] [class*="bg-red-100"],
+:root[data-theme="dark"] [class*="bg-red-200"],
+:root[data-theme="dark"] [class*="bg-rose-50"],
+:root[data-theme="dark"] [class*="bg-rose-100"],
+:root[data-theme="dark"] [class*="bg-rose-200"],
+:root[data-theme="dark"] [class*="bg-amber-50"],
+:root[data-theme="dark"] [class*="bg-amber-100"],
+:root[data-theme="dark"] [class*="bg-amber-200"],
+:root[data-theme="dark"] [class*="bg-emerald-50"],
+:root[data-theme="dark"] [class*="bg-emerald-100"],
+:root[data-theme="dark"] [class*="bg-green-50"],
+:root[data-theme="dark"] [class*="bg-green-100"],
+:root[data-theme="dark"] [class*="bg-blue-50"],
+:root[data-theme="dark"] [class*="bg-blue-100"],
+:root[data-theme="dark"] [class*="bg-indigo-50"],
+:root[data-theme="dark"] [class*="bg-indigo-100"] {
+  background-color: rgba(112, 22, 28, 0.56) !important;
+  border-color: rgba(248, 113, 113, 0.34) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+
+/* Все буквы, цифры и подписи во всех вкладках тёмной темы — чёткие белые */
 :root[data-theme="dark"] th,
 :root[data-theme="dark"] td,
 :root[data-theme="dark"] .text-black,
-:root[data-theme="dark"] [class*="text-neutral-900"],
-:root[data-theme="dark"] [class*="text-neutral-800"],
-:root[data-theme="dark"] [class*="text-neutral-700"],
-:root[data-theme="dark"] [class*="text-neutral-600"],
-:root[data-theme="dark"] [class*="text-neutral-500"],
-:root[data-theme="dark"] [class*="text-neutral-400"],
-:root[data-theme="dark"] [class*="text-slate-900"],
-:root[data-theme="dark"] [class*="text-slate-800"],
-:root[data-theme="dark"] [class*="text-slate-700"],
-:root[data-theme="dark"] [class*="text-slate-600"],
-:root[data-theme="dark"] [class*="text-slate-500"],
-:root[data-theme="dark"] [class*="text-slate-400"],
-:root[data-theme="dark"] [class*="text-gray-900"],
-:root[data-theme="dark"] [class*="text-gray-800"],
-:root[data-theme="dark"] [class*="text-gray-700"],
-:root[data-theme="dark"] [class*="text-gray-600"],
-:root[data-theme="dark"] [class*="text-gray-500"],
-:root[data-theme="dark"] [class*="text-gray-400"] {
+:root[data-theme="dark"] [class*="text-neutral-"],
+:root[data-theme="dark"] [class*="text-slate-"],
+:root[data-theme="dark"] [class*="text-gray-"],
+:root[data-theme="dark"] [class*="text-zinc-"],
+:root[data-theme="dark"] [class*="text-stone-"],
+:root[data-theme="dark"] [class*="text-red-500"],
+:root[data-theme="dark"] [class*="text-red-600"],
+:root[data-theme="dark"] [class*="text-red-700"],
+:root[data-theme="dark"] [class*="text-red-800"],
+:root[data-theme="dark"] [class*="text-red-900"],
+:root[data-theme="dark"] [class*="text-rose-"],
+:root[data-theme="dark"] [class*="text-amber-700"],
+:root[data-theme="dark"] [class*="text-amber-800"],
+:root[data-theme="dark"] [class*="text-amber-900"],
+:root[data-theme="dark"] [class*="text-emerald-700"],
+:root[data-theme="dark"] [class*="text-emerald-800"],
+:root[data-theme="dark"] [class*="text-blue-700"],
+:root[data-theme="dark"] [class*="text-blue-800"],
+:root[data-theme="dark"] [class*="text-indigo-700"],
+:root[data-theme="dark"] [class*="text-indigo-800"] {
   color: #ffffff !important;
 }
 
