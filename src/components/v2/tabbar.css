@@ -1,12 +1,11 @@
 :root,
 :root[data-theme="light"] {
-  --tb-red: #8f1d21;
-  --tb-red2: #6e1518;
-  --tb-bg: rgba(255, 255, 255, 0.88);
-  --tb-ink: #6b6b76;
-  --tb-border: rgba(24, 24, 27, 0.1);
-  --tb-pill: rgba(143, 29, 33, 0.12);
-  --tb-shadow: 0 12px 32px rgba(15, 15, 20, 0.12);
+  --tb-red: #dc2626;
+  --tb-red2: #b91c1c;
+  --tb-bg: rgba(255, 255, 255, 0.92);
+  --tb-ink: #52525b;
+  --tb-border: rgba(220, 38, 38, 0.16);
+  --tb-shadow: 0 12px 32px rgba(185, 28, 28, 0.16);
 }
 
 :root[data-theme="dark"] {
@@ -15,7 +14,6 @@
   --tb-bg: rgba(34, 34, 39, 0.84);
   --tb-ink: #a6a6b0;
   --tb-border: rgba(255, 255, 255, 0.12);
-  --tb-pill: rgba(143, 29, 33, 0.34);
   --tb-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
 }
 
@@ -26,7 +24,6 @@
     --tb-bg: rgba(34, 34, 39, 0.84);
     --tb-ink: #a6a6b0;
     --tb-border: rgba(255, 255, 255, 0.12);
-    --tb-pill: rgba(143, 29, 33, 0.34);
     --tb-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
   }
 }
@@ -85,7 +82,7 @@
 }
 
 .tabbar__tab:focus-visible {
-  outline: 2px solid #b8292f;
+  outline: 2px solid var(--tb-red);
   outline-offset: 2px;
   border-radius: 999px;
 }
@@ -102,11 +99,11 @@
 }
 
 .tabbar__tab.is-active {
-  color: #f7f5f6;
+  color: #ffffff;
 }
 
 .tabbar__tab.is-active svg {
-  fill: rgba(255, 255, 255, 0.2);
+  fill: rgba(255, 255, 255, 0.22);
   animation: tabbar-pop 0.38s cubic-bezier(0.3, 1.45, 0.5, 1);
 }
 
