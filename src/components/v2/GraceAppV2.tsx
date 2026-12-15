@@ -132,7 +132,7 @@ export default function GraceAppV2(props: Props) {
     <main className="min-h-screen w-full bg-[#f5f4f6] dark:bg-[#141418] text-[#18181b] dark:text-[#f2f2f5] transition-colors">
       <div className="w-full max-w-none px-3 py-4 sm:px-6 sm:py-6 space-y-5">
         {/* Верхняя шапка 2.0 в красно-белой теме */}
-        <header className="bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-3xl p-4 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <header className="bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-3xl p-4 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 min-w-0">
             <div className="w-12 h-12 rounded-2xl bg-red-600 flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
               {!props.logoError ? (
@@ -196,7 +196,7 @@ export default function GraceAppV2(props: Props) {
               type="button"
               onClick={props.onSignOut}
               disabled={props.submitting}
-              className="rounded-xl border border-red-200 bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 px-3.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 transition cursor-pointer"
+              className="rounded-xl border border-red-200 bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 px-3.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 transition cursor-pointer"
             >
               Выйти
             </button>
@@ -207,7 +207,7 @@ export default function GraceAppV2(props: Props) {
         </header>
 
         {/* Навигация для десктопа/планшета */}
-        <nav className="hidden md:flex items-center gap-2 bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-2xl p-2 shadow-sm">
+        <nav className="hidden md:flex items-center gap-2 bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-2xl p-2 shadow-sm">
           {navItems.map((item) => {
             const active = v2Tab === item.key;
             return (
@@ -232,25 +232,25 @@ export default function GraceAppV2(props: Props) {
         {v2Tab === "overview" && (
           <div className="space-y-5">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              <div className="bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div className="bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-2xl p-4 sm:p-5 shadow-sm">
                 <p className="text-2xl sm:text-3xl font-bold text-neutral-900">
                   {peopleCount ?? "—"}
                 </p>
                 <p className="text-xs sm:text-sm text-neutral-500 mt-1">человек в базе</p>
               </div>
-              <div className="bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div className="bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-2xl p-4 sm:p-5 shadow-sm">
                 <p className="text-2xl sm:text-3xl font-bold text-neutral-900">
                   {activeChurchesCount}
                 </p>
                 <p className="text-xs sm:text-sm text-neutral-500 mt-1">домашних церквей</p>
               </div>
-              <div className="bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div className="bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-2xl p-4 sm:p-5 shadow-sm">
                 <p className="text-2xl sm:text-3xl font-bold text-neutral-900">
                   {tribesCount ?? "—"}
                 </p>
                 <p className="text-xs sm:text-sm text-neutral-500 mt-1">колена</p>
               </div>
-              <div className="bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div className="bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-2xl p-4 sm:p-5 shadow-sm">
                 <p className="text-2xl sm:text-3xl font-bold text-red-600">
                   {props.churches.length}
                 </p>
@@ -259,7 +259,7 @@ export default function GraceAppV2(props: Props) {
             </div>
 
             {/* Духовный рост (шкалы в стиле референса, красно-белая палитра) */}
-            <section className="bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+            <section className="bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 border border-red-100 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-base sm:text-lg font-bold text-neutral-900">Духовный рост</h2>
                 <span className="text-xs font-medium text-red-600">По участникам в базе</span>
@@ -314,7 +314,7 @@ export default function GraceAppV2(props: Props) {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer ${
                   groupsSubTab === "report"
                     ? "bg-red-600 text-white border-red-600"
-                    : "bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 text-neutral-800 border-red-200 hover:bg-red-50"
+                    : "bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 text-neutral-800 border-red-200 hover:bg-red-50"
                 }`}
               >
                 Отчёт за встречу
@@ -326,7 +326,7 @@ export default function GraceAppV2(props: Props) {
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer ${
                     groupsSubTab === "structure"
                       ? "bg-red-600 text-white border-red-600"
-                      : "bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 text-neutral-800 border-red-200 hover:bg-red-50"
+                      : "bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 text-neutral-800 border-red-200 hover:bg-red-50"
                   }`}
                 >
                   Колена и ДЦ
@@ -380,7 +380,7 @@ export default function GraceAppV2(props: Props) {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer ${
                   ministrySubTab === "followups"
                     ? "bg-red-600 text-white border-red-600"
-                    : "bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 text-neutral-800 border-red-200 hover:bg-red-50"
+                    : "bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 text-neutral-800 border-red-200 hover:bg-red-50"
                 }`}
               >
                 Задачи и служение
@@ -391,7 +391,7 @@ export default function GraceAppV2(props: Props) {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer ${
                   ministrySubTab === "readiness"
                     ? "bg-red-600 text-white border-red-600"
-                    : "bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 text-neutral-800 border-red-200 hover:bg-red-50"
+                    : "bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 text-neutral-800 border-red-200 hover:bg-red-50"
                 }`}
               >
                 Диагностика роста
@@ -403,7 +403,7 @@ export default function GraceAppV2(props: Props) {
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer ${
                     ministrySubTab === "users"
                       ? "bg-red-600 text-white border-red-600"
-                      : "bg-white/90 dark:bg-[#2c2c32]/75/90 dark:bg-[#2c2c32]/75 text-neutral-800 border-red-200 hover:bg-red-50"
+                      : "bg-white dark:bg-[#111115]/90 dark:bg-[#111115]/90 backdrop-blur-md/90 dark:bg-[#2c2c32]/75 text-neutral-800 border-red-200 hover:bg-red-50"
                   }`}
                 >
                   Пользователи и роли
