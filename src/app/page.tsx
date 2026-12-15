@@ -51,6 +51,22 @@ export default function HomePage() {
   const [sendingLink, setSendingLink] = useState(false);
   const [logoError, setLogoError] = useState(false);
   const [uiVersion, setUiVersion] = useState<"1.0" | "2.0">("2.0");
+
+useEffect(() => {
+try {
+  const saved = window.localStorage.getItem("grace_ui_version");
+  if (saved === "1.0" || saved === "2.0") {
+    setUiVersion(saved);
+  }
+} catch {}
+}, []);
+
+function handleChangeUiVersion(next: "1.0" | "2.0") {
+setUiVersion(next);
+try {
+  window.localStorage.setItem("grace_ui_version", next);
+} catch {}
+}
   const [message, setMessage] = useState<{
     type: "error" | "info";
     text: string;
@@ -473,7 +489,7 @@ export default function HomePage() {
         allowedTribeIds={isTribeLeader ? allowedTribeIds ?? [] : undefined}
         formatHeaderRole={formatHeaderRole}
         uiVersion={uiVersion}
-        onChangeUiVersion={setUiVersion}
+        onChangeUiVersion={handleChangeUiVersion}
         onSignOut={handleSignOut}
         submitting={submitting}
         logoError={logoError}
@@ -530,8 +546,8 @@ export default function HomePage() {
 
             <div className="flex items-center gap-2">
               <div className="inline-flex rounded-xl border border-red-200 bg-red-50/70 p-0.5 text-xs font-semibold">
-                <button type="button" onClick={() => setUiVersion("1.0")} className="px-2.5 py-1 rounded-lg bg-red-600 text-white cursor-pointer">1.0</button>
-                <button type="button" onClick={() => setUiVersion("2.0")} className="px-2.5 py-1 rounded-lg text-neutral-700 hover:text-red-700 cursor-pointer">2.0</button>
+                <button type="button" onClick={() => handleChangeUiVersion("1.0")} className="px-2.5 py-1 rounded-lg bg-red-600 text-white cursor-pointer">1.0</button>
+                <button type="button" onClick={() => handleChangeUiVersion("2.0")} className="px-2.5 py-1 rounded-lg text-neutral-700 hover:text-red-700 cursor-pointer">2.0</button>
               </div>
             </div>
             <button
