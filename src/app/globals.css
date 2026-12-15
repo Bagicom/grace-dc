@@ -3,52 +3,54 @@
 
 :root,
 :root[data-theme="light"] {
-  --background: #f7f5f3;
-  --foreground: #1c1917;
-  --surface: #ffffff;
-  --surface-soft: #faf7f5;
-  --accent-velvet: #b91c1c;
+  --background: #f5f4f6;
+  --foreground: #18181b;
+  --bg-gradient: radial-gradient(circle at 80% 10%, rgba(143, 29, 33, 0.08), transparent 45%),
+    linear-gradient(180deg, #f8f7f9 0%, #efedf1 100%);
+  --card-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 248, 250, 0.9) 100%);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --background: #141417;
-  --foreground: #e7e5e4;
-  --surface: #1c1c22;
-  --surface-soft: #232024;
-  --accent-velvet: #991b1b;
+  --background: #141418;
+  --foreground: #f2f2f5;
+  --bg-gradient: radial-gradient(circle at 75% 78%, rgba(143, 29, 33, 0.22), transparent 48%),
+    radial-gradient(circle at 20% 12%, rgba(110, 21, 24, 0.16), transparent 42%),
+    linear-gradient(180deg, #16161b 0%, #111115 100%);
+  --card-gradient: linear-gradient(180deg, rgba(52, 52, 60, 0.72) 0%, rgba(36, 36, 42, 0.68) 100%);
   color-scheme: dark;
 }
 
 body {
-  background: var(--background);
+  background: var(--bg-gradient), var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 
 input,
 textarea,
 select {
   background-color: #ffffff;
-  color: #1c1917;
-  border-color: #d6d3d1;
+  color: #18181b;
+  border-color: #d4d4d8;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #78716c;
+  color: #71717a;
 }
 
 :root[data-theme="dark"] input,
 :root[data-theme="dark"] textarea,
 :root[data-theme="dark"] select {
-  background-color: #1f1d22;
-  color: #e7e5e4;
-  border-color: #3b3338;
+  background-color: #25252b;
+  color: #f4f4f6;
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 :root[data-theme="dark"] input::placeholder,
 :root[data-theme="dark"] textarea::placeholder {
-  color: #a8a29e;
+  color: #9e9ea8;
 }
