@@ -1,30 +1,30 @@
 :root,
 :root[data-theme="light"] {
-  --tb-red: #dc2626;
-  --tb-red2: #b91c1c;
-  --tb-bg: #ffffff;
-  --tb-ink: #737373;
-  --tb-border: #fee2e2;
-  --tb-shadow: 0 10px 28px rgba(185, 28, 28, 0.16);
+  --tb-red: #b91c1c;
+  --tb-red2: #991b1b;
+  --tb-bg: #faf8f6;
+  --tb-ink: #57534e;
+  --tb-border: #fecaca;
+  --tb-shadow: 0 10px 28px rgba(153, 27, 27, 0.14);
 }
 
 :root[data-theme="dark"] {
-  --tb-red: #ef4444;
-  --tb-red2: #b91c1c;
-  --tb-bg: #18181b;
-  --tb-ink: #a1a1aa;
-  --tb-border: #27272a;
-  --tb-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --tb-red: #991b1b;
+  --tb-red2: #7f1d1d;
+  --tb-bg: #1c1c22;
+  --tb-ink: #a8a29e;
+  --tb-border: #3b2629;
+  --tb-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --tb-red: #ef4444;
-    --tb-red2: #b91c1c;
-    --tb-bg: #18181b;
-    --tb-ink: #a1a1aa;
-    --tb-border: #27272a;
-    --tb-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    --tb-red: #991b1b;
+    --tb-red2: #7f1d1d;
+    --tb-bg: #1c1c22;
+    --tb-ink: #a8a29e;
+    --tb-border: #3b2629;
+    --tb-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   }
 }
 
@@ -96,11 +96,11 @@
 }
 
 .tabbar__tab.is-active {
-  color: #ffffff;
+  color: #f5f3f0;
 }
 
 .tabbar__tab.is-active svg {
-  fill: rgba(255, 255, 255, 0.24);
+  fill: rgba(245, 243, 240, 0.22);
   animation: tabbar-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 

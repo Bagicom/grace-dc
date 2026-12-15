@@ -3,14 +3,20 @@
 
 :root,
 :root[data-theme="light"] {
-  --background: #fafafa;
-  --foreground: #171717;
+  --background: #f7f5f3;
+  --foreground: #1c1917;
+  --surface: #ffffff;
+  --surface-soft: #faf7f5;
+  --accent-velvet: #b91c1c;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --background: #09090b;
-  --foreground: #f4f4f5;
+  --background: #141417;
+  --foreground: #e7e5e4;
+  --surface: #1c1c22;
+  --surface-soft: #232024;
+  --accent-velvet: #991b1b;
   color-scheme: dark;
 }
 
@@ -25,24 +31,24 @@ input,
 textarea,
 select {
   background-color: #ffffff;
-  color: #111827;
-  border-color: #d4d4d8;
+  color: #1c1917;
+  border-color: #d6d3d1;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #737373;
+  color: #78716c;
 }
 
 :root[data-theme="dark"] input,
 :root[data-theme="dark"] textarea,
 :root[data-theme="dark"] select {
-  background-color: #18181b;
-  color: #f4f4f5;
-  border-color: #3f3f46;
+  background-color: #1f1d22;
+  color: #e7e5e4;
+  border-color: #3b3338;
 }
 
 :root[data-theme="dark"] input::placeholder,
 :root[data-theme="dark"] textarea::placeholder {
-  color: #a1a1aa;
+  color: #a8a29e;
 }
