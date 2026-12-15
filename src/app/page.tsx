@@ -6,6 +6,7 @@ import ChurchStructureSection from "@/components/ChurchStructureSection";
 import FollowupsSection from "@/components/FollowupsSection";
 import PastorAnalyticsCharts from "@/components/PastorAnalyticsCharts";
 import PastorDashboardSection from "@/components/PastorDashboardSection";
+import GraceAppV2 from "@/components/v2/GraceAppV2";
 import PeopleSection from "@/components/PeopleSection";
 import ReadinessSection from "@/components/ReadinessSection";
 import UsersRolesSection from "@/components/UsersRolesSection";
@@ -49,6 +50,7 @@ export default function HomePage() {
   const [submitting, setSubmitting] = useState(false);
   const [sendingLink, setSendingLink] = useState(false);
   const [logoError, setLogoError] = useState(false);
+  const [uiVersion, setUiVersion] = useState<"1.0" | "2.0">("2.0");
   const [message, setMessage] = useState<{
     type: "error" | "info";
     text: string;
@@ -445,6 +447,41 @@ export default function HomePage() {
   }
 
   // Основной кабинет в едином красно-белом стиле
+  if (uiVersion === "2.0") {
+    return (
+      <GraceAppV2
+        userId={userId}
+        userEmail={userEmail}
+        profile={profile}
+        churches={churches}
+        selectedChurchId={selectedChurchId}
+        onSelectChurchId={setSelectedChurchId}
+        onOpenChurchFromOverview={handleOpenChurchFromOverview}
+        peopleRefreshKey={peopleRefreshKey}
+        onPeopleChanged={() => {
+          setPeopleRefreshKey((k) => k + 1);
+          refreshNewPeopleCount();
+        }}
+        onStructureChanged={() => {
+          refreshChurches();
+          refreshNewPeopleCount();
+        }}
+        isPastor={isPastor}
+        isTribeLeader={isTribeLeader}
+        canSeeOverview={canSeeOverview}
+        canManageStructure={canManageStructure}
+        allowedTribeIds={isTribeLeader ? allowedTribeIds ?? [] : undefined}
+        formatHeaderRole={formatHeaderRole}
+        uiVersion={uiVersion}
+        onChangeUiVersion={setUiVersion}
+        onSignOut={handleSignOut}
+        submitting={submitting}
+        logoError={logoError}
+        onLogoError={() => setLogoError(true)}
+      />
+    );
+  }
+
   return (
     <main className="min-h-screen w-full bg-neutral-50 text-neutral-900 px-3 py-4 sm:px-6 sm:py-6">
       <div className="w-full max-w-none space-y-6">
@@ -491,6 +528,12 @@ export default function HomePage() {
               </p>
             </div>
 
+            <div className="flex items-center gap-2">
+              <div className="inline-flex rounded-xl border border-red-200 bg-red-50/70 p-0.5 text-xs font-semibold">
+                <button type="button" onClick={() => setUiVersion("1.0")} className="px-2.5 py-1 rounded-lg bg-red-600 text-white cursor-pointer">1.0</button>
+                <button type="button" onClick={() => setUiVersion("2.0")} className="px-2.5 py-1 rounded-lg text-neutral-700 hover:text-red-700 cursor-pointer">2.0</button>
+              </div>
+            </div>
             <button
               onClick={handleSignOut}
               disabled={submitting}
