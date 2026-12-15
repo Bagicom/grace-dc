@@ -7,6 +7,7 @@ export type AppTheme = "light" | "dark" | "auto";
 const STORAGE_KEY = "grace_theme";
 
 function syncDocumentTheme(mode: AppTheme) {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
   try {
     const root = document.documentElement;
     const prefersDark =
@@ -37,7 +38,9 @@ export function useAppTheme() {
 
   useEffect(() => {
     syncDocumentTheme(theme);
-    if (theme !== "auto" || typeof window.matchMedia !== "function") return;
+    if (theme !== "auto" || typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return;
+    }
 
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => syncDocumentTheme("auto");
@@ -46,6 +49,7 @@ export function useAppTheme() {
       mq.addEventListener("change", onChange);
       return () => mq.removeEventListener("change", onChange);
     }
+    return undefined;
   }, [theme]);
 
   const selectTheme = useCallback((next: AppTheme) => {
