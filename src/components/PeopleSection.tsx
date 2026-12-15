@@ -1922,7 +1922,7 @@ setMessage({
 
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-            <div className="relative w-full max-w-2xl rounded-3xl border border-amber-500/20 bg-gradient-to-b from-[#2a1d11] via-[#151517] to-[#111113] text-neutral-100 shadow-2xl shadow-black/70 p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+            <div className="relative w-full max-w-none rounded-3xl border border-amber-500/20 bg-gradient-to-b from-[#2a1d11] via-[#151517] to-[#111113] text-neutral-100 shadow-2xl shadow-black/70 p-6 space-y-5 max-h-[90vh] overflow-y-auto">
               {/* Верхняя панель действий */}
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] uppercase tracking-widest font-semibold text-amber-300/80">
@@ -2513,7 +2513,7 @@ setMessage({
         </button>
 
         {showPeopleTrash && (
-          <div className="mt-2 w-full max-w-sm rounded-xl border border-neutral-200 bg-white p-3 shadow-lg space-y-2 text-xs">
+          <div className="mt-2 w-full max-w-none rounded-xl border border-neutral-200 bg-white p-3 shadow-lg space-y-2 text-xs">
             <div className="flex items-center justify-between border-b border-neutral-100 pb-1.5 gap-2">
               <span className="font-semibold text-neutral-800">
                 Корзина ({deletedPeople.length})

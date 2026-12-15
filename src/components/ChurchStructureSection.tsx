@@ -1077,7 +1077,7 @@ const [tribes, setTribes] = useState<TribeRow[]>([]);
         </button>
 
         {showStructureTrash && (
-          <div className="mt-2 w-full max-w-sm rounded-xl border border-slate-200 bg-white p-3 shadow-lg space-y-2.5 text-xs">
+          <div className="mt-2 w-full max-w-none rounded-xl border border-slate-200 bg-white p-3 shadow-lg space-y-2.5 text-xs">
             <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
               <span className="font-semibold text-slate-800">
                 Корзина ({deletedTribes.length + deletedChurches.length})
