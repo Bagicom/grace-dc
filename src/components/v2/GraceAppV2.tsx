@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import TabBar, { TABS } from "@/components/v2/TabBar";
 import { createClient } from "@/lib/supabase/client";
 import PastorDashboardSection from "@/components/PastorDashboardSection";
 import PastorAnalyticsCharts from "@/components/PastorAnalyticsCharts";
@@ -120,7 +121,7 @@ export default function GraceAppV2(props: Props) {
   ];
 
   return (
-    <main className="min-h-screen w-full bg-neutral-50 text-neutral-900 pb-24 md:pb-8">
+    <main className="min-h-screen w-full bg-neutral-50 text-neutral-900 pb-28 md:pb-8">
       <div className="w-full max-w-none px-3 py-4 sm:px-6 sm:py-6 space-y-5">
         {/* Верхняя шапка 2.0 в красно-белой теме */}
         <header className="bg-white border border-red-100 rounded-3xl p-4 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
