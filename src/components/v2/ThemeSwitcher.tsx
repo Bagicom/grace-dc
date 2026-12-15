@@ -1,57 +1,60 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export type AppTheme = "light" | "dark" | "auto";
 
 const STORAGE_KEY = "grace_theme";
 
-function applyTheme(mode: AppTheme) {
-  if (typeof document === "undefined") return;
-  const root = document.documentElement;
-  const prefersDark =
-    typeof window !== "undefined" &&
-    window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches;
+function syncDocumentTheme(mode: AppTheme) {
+  try {
+    const root = document.documentElement;
+    const prefersDark =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = mode === "dark" || (mode === "auto" && prefersDark);
 
-  const isDark = mode === "dark" || (mode === "auto" && prefersDark);
-  root.setAttribute("data-theme", isDark ? "dark" : "light");
-  root.classList.toggle("dark", isDark);
-  root.style.colorScheme = isDark ? "dark" : "light";
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+    root.classList.toggle("dark", isDark);
+    root.style.colorScheme = isDark ? "dark" : "light";
+  } catch {}
 }
 
 export function useAppTheme() {
   const [theme, setTheme] = useState<AppTheme>("auto");
 
   useEffect(() => {
+    let initial: AppTheme = "auto";
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY) as AppTheme | null;
+      const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "light" || saved === "dark" || saved === "auto") {
-        setTheme(saved);
-        applyTheme(saved);
-        return;
+        initial = saved;
       }
     } catch {}
-    applyTheme("auto");
+    setTheme(initial);
+    syncDocumentTheme(initial);
   }, []);
 
   useEffect(() => {
-    applyTheme(theme);
-    if (theme !== "auto" || typeof window === "undefined" || !window.matchMedia) return;
+    syncDocumentTheme(theme);
+    if (theme !== "auto" || typeof window.matchMedia !== "function") return;
 
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = () => applyTheme("auto");
-    mq.addEventListener("change", handleChange);
-    return () => mq.removeEventListener("change", handleChange);
+    const onChange = () => syncDocumentTheme("auto");
+
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    }
   }, [theme]);
 
-  function selectTheme(next: AppTheme) {
+  const selectTheme = useCallback((next: AppTheme) => {
     setTheme(next);
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {}
-    applyTheme(next);
-  }
+    syncDocumentTheme(next);
+  }, []);
 
   return { theme, selectTheme };
 }
