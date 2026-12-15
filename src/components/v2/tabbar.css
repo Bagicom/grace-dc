@@ -1,9 +1,31 @@
-:root {
+:root,
+:root[data-theme="light"] {
   --tb-red: #dc2626;
   --tb-red2: #b91c1c;
   --tb-bg: #ffffff;
   --tb-ink: #737373;
+  --tb-border: #fee2e2;
   --tb-shadow: 0 10px 28px rgba(185, 28, 28, 0.16);
+}
+
+:root[data-theme="dark"] {
+  --tb-red: #ef4444;
+  --tb-red2: #b91c1c;
+  --tb-bg: #18181b;
+  --tb-ink: #a1a1aa;
+  --tb-border: #27272a;
+  --tb-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tb-red: #ef4444;
+    --tb-red2: #b91c1c;
+    --tb-bg: #18181b;
+    --tb-ink: #a1a1aa;
+    --tb-border: #27272a;
+    --tb-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  }
 }
 
 .tabbar {
@@ -20,9 +42,10 @@
   grid-template-columns: repeat(var(--n), 1fr);
   padding: 6px;
   border-radius: 22px;
-  border: 1px solid #fee2e2;
+  border: 1px solid var(--tb-border);
   background: var(--tb-bg);
   box-shadow: var(--tb-shadow);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .tabbar::before {

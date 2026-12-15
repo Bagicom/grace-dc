@@ -7,6 +7,7 @@ import FollowupsSection from "@/components/FollowupsSection";
 import PastorAnalyticsCharts from "@/components/PastorAnalyticsCharts";
 import PastorDashboardSection from "@/components/PastorDashboardSection";
 import GraceAppV2 from "@/components/v2/GraceAppV2";
+import ThemeSwitcher, { useAppTheme } from "@/components/v2/ThemeSwitcher";
 import PeopleSection from "@/components/PeopleSection";
 import ReadinessSection from "@/components/ReadinessSection";
 import UsersRolesSection from "@/components/UsersRolesSection";
@@ -50,6 +51,7 @@ export default function HomePage() {
   const [submitting, setSubmitting] = useState(false);
   const [sendingLink, setSendingLink] = useState(false);
   const [logoError, setLogoError] = useState(false);
+  const { theme: appTheme, selectTheme: setAppTheme } = useAppTheme();
   const [uiVersion, setUiVersion] = useState<"1.0" | "2.0">("2.0");
 
 useEffect(() => {
@@ -494,6 +496,8 @@ try {
         submitting={submitting}
         logoError={logoError}
         onLogoError={() => setLogoError(true)}
+        appTheme={appTheme}
+        onChangeTheme={setAppTheme}
       />
     );
   }
@@ -550,6 +554,7 @@ try {
                 <button type="button" onClick={() => handleChangeUiVersion("2.0")} className="px-2.5 py-1 rounded-lg text-neutral-700 hover:text-red-700 cursor-pointer">2.0</button>
               </div>
             </div>
+            <ThemeSwitcher theme={appTheme} onChange={setAppTheme} />
             <button
               onClick={handleSignOut}
               disabled={submitting}
