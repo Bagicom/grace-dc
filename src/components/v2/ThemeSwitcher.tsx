@@ -77,7 +77,7 @@ export default function ThemeSwitcher({ theme, onChange }: ThemeSwitcherProps) {
     <div
       role="group"
       aria-label="Тема приложения"
-      className="inline-flex items-center rounded-xl border border-stone-300 dark:border-[#3a3236] bg-stone-100 dark:bg-[#222026] p-0.5 text-xs font-semibold shrink-0"
+      className="inline-flex items-center rounded-xl border border-black/10 dark:border-white/15 bg-white/80 dark:bg-[#2a2a30] p-0.5 text-xs font-semibold shrink-0"
     >
       {OPTIONS.map((opt) => {
         const active = theme === opt.id;
@@ -88,8 +88,8 @@ export default function ThemeSwitcher({ theme, onChange }: ThemeSwitcherProps) {
             onClick={() => onChange(opt.id)}
             className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
               active
-                ? "bg-red-800/90 text-stone-100 shadow-xs"
-                : "text-neutral-700 dark:text-neutral-300 hover:text-red-700 dark:hover:text-white"
+                ? "bg-[#8f1d21] text-stone-100 shadow-xs"
+                : "text-neutral-700 dark:text-neutral-300 hover:text-red-700 dark:hover:text-[#f5f3f4]"
             }`}
           >
             {opt.label}

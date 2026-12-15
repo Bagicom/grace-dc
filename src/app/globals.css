@@ -5,25 +5,25 @@
 :root[data-theme="light"] {
   --background: #f5f4f6;
   --foreground: #18181b;
-  --bg-gradient: radial-gradient(circle at 80% 10%, rgba(143, 29, 33, 0.08), transparent 45%),
-    linear-gradient(180deg, #f8f7f9 0%, #efedf1 100%);
-  --card-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 248, 250, 0.9) 100%);
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-muted: rgba(244, 244, 246, 0.85);
+  --velvet-red: #8f1d21;
+  --velvet-red-soft: rgba(143, 29, 33, 0.14);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
   --background: #141418;
   --foreground: #f2f2f5;
-  --bg-gradient: radial-gradient(circle at 75% 78%, rgba(143, 29, 33, 0.22), transparent 48%),
-    radial-gradient(circle at 20% 12%, rgba(110, 21, 24, 0.16), transparent 42%),
-    linear-gradient(180deg, #16161b 0%, #111115 100%);
-  --card-gradient: linear-gradient(180deg, rgba(52, 52, 60, 0.72) 0%, rgba(36, 36, 42, 0.68) 100%);
+  --surface: rgba(44, 44, 50, 0.72);
+  --surface-muted: rgba(58, 58, 66, 0.48);
+  --velvet-red: #8f1d21;
+  --velvet-red-soft: rgba(143, 29, 33, 0.24);
   color-scheme: dark;
 }
 
 body {
-  background: var(--bg-gradient), var(--background);
-  background-attachment: fixed;
+  background: var(--background);
   color: var(--foreground);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   transition: background-color 0.22s ease, color 0.22s ease;
