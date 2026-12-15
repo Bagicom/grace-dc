@@ -534,17 +534,13 @@ try {
               <p className="text-xs text-neutral-500">Вы вошли как</p>
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-lg font-semibold text-neutral-900">
-                  {profile?.full_name ?? userEmail}
+                  {[profile?.full_name ?? userEmail, profile?.church_title || formatHeaderRole(profile?.role)].filter(Boolean).join(" · ")}
                 </p>
-                {profile?.church_title && (
-                  <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-900">
-                    {profile.church_title}
-                  </span>
-                )}
+                
               </div>
               <p className="text-sm text-neutral-600 mt-0.5">
                 Email: {userEmail} · Роль:{" "}
-                <span className="font-medium text-red-700">{formatHeaderRole(profile?.role)}</span>
+                
               </p>
             </div>
 
