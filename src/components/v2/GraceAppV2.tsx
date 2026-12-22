@@ -152,7 +152,7 @@ export default function GraceAppV2(props: Props) {
                   Грейс • Домашние Церкви 2.0
                 </span>
                 <span className="rounded-full bg-red-50 border border-red-200 px-2 py-0.5 text-[11px] font-semibold text-red-700">
-                  {props.profile?.full_name ?? props.userEmail}
+                  {[props.profile?.full_name ?? props.userEmail, props.profile?.church_title || props.formatHeaderRole(props.profile?.role)].filter(Boolean).join(" · ")}
                 </span>
               </div>
               <h1 className="text-lg sm:text-2xl font-bold text-neutral-900 truncate mt-0.5">
